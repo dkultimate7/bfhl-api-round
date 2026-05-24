@@ -1,0 +1,19 @@
+from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return jsonify({
+        "message": "Backend server is running successfully!"
+    })
+
+@app.route("/health")
+def health():
+    return jsonify({
+        "status": "healthy",
+        "server": "running"
+    })
+
+if __name__ == "__main__":
+    app.run(debug=True)
